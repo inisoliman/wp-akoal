@@ -1,0 +1,368 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+/* Akoal Fathers Quotes Styles */
+
+.akoal-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: "Cairo", sans-serif; 
+}
+
+/* ... existing styles ... */
+
+/* Image Preview Modal */
+#akoal-img-modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.85);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#akoal-img-preview-container {
+    max-width: 90%;
+    max-height: 80%;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#akoal-img-preview {
+    max-width: 100%;
+    max-height: 70vh;
+    display: block;
+}
+
+.akoal-img-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.akoal-action-btn {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    font-family: "Cairo", sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.akoal-download-btn {
+    background-color: #2ecc71;
+    color: white;
+}
+
+.akoal-download-btn:hover {
+    background-color: #27ae60;
+    transform: translateY(-2px);
+}
+
+.akoal-close-preview-btn {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.akoal-close-preview-btn:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px);
+}
+
+
+/* Grid Layout */
+.akoal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+/* Father Card - Glassmorphism & Hover Effects */
+.akoal-father-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  position: relative;
+}
+
+.akoal-father-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.akoal-father-card img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.akoal-father-card h3 {
+  margin: 10px 0 5px;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.akoal-father-card .quote-count {
+  font-size: 0.9rem;
+  color: #666;
+  display: block;
+}
+
+/* Modal Styling */
+.akoal-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.3s;
+}
+
+.akoal-modal-content {
+  background-color: #fefefe;
+  margin: 10% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+  max-width: 800px;
+  border-radius: 15px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  position: relative;
+  animation: slideIn 0.3s;
+}
+
+.akoal-close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.akoal-close:hover,
+.akoal-close:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Modal Header */
+.akoal-modal-header {
+  text-align: center;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.akoal-modal-header img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ddd;
+}
+
+.akoal-modal-header h2 {
+  margin: 10px 0 0;
+  font-size: 1.5rem;
+  color: #2c3e50;
+}
+
+/* Quotes List */
+.akoal-quotes-list {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 10px; /* For scrollbar space */
+}
+
+.akoal-quote-item {
+  background: #f9f9f9;
+  border-left: 4px solid #3498db;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.akoal-quote-item:hover {
+  background: #f1f1f1;
+}
+
+.akoal-quote-text {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #444;
+  margin: 0 0 10px;
+  font-style: italic;
+}
+
+.akoal-quote-actions {
+  text-align: left;
+}
+
+.akoal-btn-copy {
+  background: none;
+  border: 1px solid #ddd;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #666;
+  transition: all 0.2s;
+}
+
+.akoal-btn-copy:hover {
+  background: #3498db;
+  color: #fff;
+  border-color: #3498db;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Widget Styles */
+.widget_akoal_quotes_widget .akoal-widget-quote {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 3px solid #e74c3c;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.widget_akoal_quotes_widget .akoal-widget-author {
+    display: block;
+    text-align: left;
+    font-weight: bold;
+    color: #555;
+    margin-top: 5px;
+}
+
+.widget_akoal_quotes_widget img {
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    vertical-align: middle;
+    margin-left: 10px;
+}
+
+/* Single Page Styles */
+.akoal-single-page {
+    text-align: center;
+    max-width: 800px;
+}
+
+.akoal-back-btn {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    background: #eee;
+    color: #333;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.akoal-back-btn:hover {
+    background: #ddd;
+    color: #000;
+}
+
+.akoal-quotes-list.is-static {
+    max-height: none;
+}
+
+/* New Buttons */
+.akoal-btn {
+    border: 1px solid #ddd;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #555;
+    background: #fff;
+    transition: all 0.2s;
+    margin-left: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.akoal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.akoal-btn-copy:hover {
+    background: #3498db;
+    color: #fff;
+    border-color: #3498db;
+}
+
+.akoal-btn-img:hover {
+    background: #9b59b6;
+    color: #fff;
+    border-color: #9b59b6;
+}
+
+/* Link in Grid */
+.akoal-father-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.akoal-father-card-link:hover {
+    text-decoration: none;
+    color: inherit;
+}
